@@ -3,11 +3,11 @@ import io
 import sqlite3
 from functools import wraps
 import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from flask import Flask, jsonify, redirect, render_template_string, request, session, url_for
 import security_utils
+
+matplotlib.use("Agg")
 
 app = Flask(__name__)
 app.secret_key = "GeheimeSessieSleutelVoorFlaskLogin_12345"
@@ -100,7 +100,6 @@ def login_required(f):
         if "user" not in session:
             return redirect(url_for("login"))
         return f(*args, **kwargs)
-
     return decorated_function
 
 
@@ -111,11 +110,41 @@ LOGIN_HTML = """
     <meta charset="UTF-8">
     <title>Inloggen - Monitoring Dashboard</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .login-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 320px; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 320px;
+        }
         h2 { margin-top: 0; color: #0056b3; text-align: center; }
-        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        button { width: 100%; padding: 10px; background-color: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
         button:hover { background-color: #004494; }
         .error { color: red; font-size: 14px; text-align: center; }
     </style>
@@ -177,7 +206,7 @@ def receive_log():
     conn = get_db_connection()
     cursor = conn.cursor()
     sql = """
-    INSERT INTO agent_logs 
+    INSERT INTO agent_logs
     (agent_id, systeem, release, versie, machine, processor, ram, cpu_stats, cpu_tijd, geheugen, uptime)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
@@ -214,7 +243,13 @@ DASHBOARD_HTML = """
         body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f6f9; }
         .header { display: flex; justify-content: space-between; align-items: center; }
         .logout-btn { background: #dc3545; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; }
-        .agent-container { background: white; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .agent-container {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
         h2 { margin-top: 0; color: #0056b3; }
         .grafiek-box { text-align: center; margin-bottom: 20px; }
         .grafiek-box img { max-width: 100%; height: auto; border: 1px solid #eee; border-radius: 4px; }

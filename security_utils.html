@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module security_utils</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">security_utils</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cwesse%5Cpycharmprojects%5Cpythonproject%5Csprint%205%20project%5Csecurity_utils.py">c:\users\wesse\pycharmprojects\pythonproject\sprint 5 project\security_utils.py</a></td></tr></table>
+    <p><span class="code">security_utils.py<br>
+=================<br>
+Module&nbsp;voor&nbsp;het&nbsp;beveiligen&nbsp;van&nbsp;de&nbsp;monitoring-applicatie.<br>
+&nbsp;<br>
+Bevat&nbsp;functies&nbsp;voor:<br>
+-&nbsp;Het&nbsp;hashen&nbsp;en&nbsp;verifiëren&nbsp;van&nbsp;gebruikerswachtwoorden&nbsp;(User&nbsp;Management).<br>
+-&nbsp;Het&nbsp;genereren&nbsp;en&nbsp;controleren&nbsp;van&nbsp;HMAC-SHA256&nbsp;digitale&nbsp;handtekeningen<br>
+&nbsp;&nbsp;voor&nbsp;inkomende&nbsp;data&nbsp;van&nbsp;monitoring-agents.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="hashlib.html">hashlib</a><br>
+</td><td class="multicolumn"><a href="hmac.html">hmac</a><br>
+</td><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-generate_signature"><strong>generate_signature</strong></a>(payload: dict) -&gt; str</dt><dd><span class="code">Genereert&nbsp;een&nbsp;HMAC-SHA256&nbsp;digitale&nbsp;handtekening&nbsp;op&nbsp;basis&nbsp;van&nbsp;de&nbsp;agent-data.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;payload&nbsp;(dict):&nbsp;De&nbsp;dictionary&nbsp;met&nbsp;verzamelde&nbsp;systeemmetingen.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;str:&nbsp;De&nbsp;hexadecimale&nbsp;digitale&nbsp;handtekening.</span></dd></dl>
+ <dl><dt><a name="-hash_password"><strong>hash_password</strong></a>(password: str) -&gt; str</dt><dd><span class="code">Zet&nbsp;een&nbsp;platte&nbsp;tekst&nbsp;wachtwoord&nbsp;om&nbsp;in&nbsp;een&nbsp;veilige&nbsp;SHA-256&nbsp;hash&nbsp;met&nbsp;salt.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;password&nbsp;(str):&nbsp;Het&nbsp;ongehashte&nbsp;wachtwoord&nbsp;van&nbsp;de&nbsp;gebruiker.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;str:&nbsp;De&nbsp;gehashte&nbsp;string&nbsp;inclusief&nbsp;salt&nbsp;(gescheiden&nbsp;door&nbsp;een&nbsp;dubbele&nbsp;punt).</span></dd></dl>
+ <dl><dt><a name="-verify_password"><strong>verify_password</strong></a>(stored_password: str, provided_password: str) -&gt; bool</dt><dd><span class="code">Controleert&nbsp;of&nbsp;een&nbsp;ingevoerd&nbsp;wachtwoord&nbsp;overeenkomt&nbsp;met&nbsp;de&nbsp;opgeslagen&nbsp;hash.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;stored_password&nbsp;(str):&nbsp;De&nbsp;opgeslagen&nbsp;hash&nbsp;uit&nbsp;de&nbsp;database.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;provided_password&nbsp;(str):&nbsp;Het&nbsp;wachtwoord&nbsp;dat&nbsp;de&nbsp;gebruiker&nbsp;invult&nbsp;bij&nbsp;inloggen.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bool:&nbsp;True&nbsp;als&nbsp;het&nbsp;wachtwoord&nbsp;klopt,&nbsp;anders&nbsp;False.</span></dd></dl>
+ <dl><dt><a name="-verify_signature"><strong>verify_signature</strong></a>(payload: dict, received_signature: str) -&gt; bool</dt><dd><span class="code">Verifieert&nbsp;of&nbsp;de&nbsp;ontvangen&nbsp;digitale&nbsp;handtekening&nbsp;geldig&nbsp;is&nbsp;en&nbsp;de&nbsp;data<br>
+onderweg&nbsp;niet&nbsp;is&nbsp;aangepast.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;payload&nbsp;(dict):&nbsp;De&nbsp;ontvangen&nbsp;metingen&nbsp;van&nbsp;de&nbsp;agent.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;received_signature&nbsp;(str):&nbsp;De&nbsp;handtekening&nbsp;uit&nbsp;de&nbsp;HTTP-header.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bool:&nbsp;True&nbsp;als&nbsp;de&nbsp;handtekening&nbsp;geldig&nbsp;is,&nbsp;anders&nbsp;False.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>AGENT_SECRET_KEY</strong> = b'SuperGeheimeSleutelVoorSprint6_2026!'</td></tr></table>
+</body></html>
