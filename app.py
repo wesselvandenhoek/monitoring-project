@@ -1,5 +1,6 @@
 import base64
 import io
+import os
 import sqlite3
 from functools import wraps
 import matplotlib
@@ -10,7 +11,7 @@ import security_utils
 matplotlib.use("Agg")
 
 app = Flask(__name__)
-app.secret_key = "GeheimeSessieSleutelVoorFlaskLogin_12345"
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(24)
 DB_FILE = "monitoring.db"
 
 
