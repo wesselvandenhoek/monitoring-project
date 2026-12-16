@@ -1,0 +1,12 @@
+{
+    "server": {
+        "host": "127.0.0.1",
+        "port": 5000,
+        "db_file": "monitoring.db"
+    },
+    "agent": {
+        "server_url": "http://127.0.0.1:5000/metingen",
+        "interval_seconds": 5,
+        "log_file": "agent.log"
+    }
+}

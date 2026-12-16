@@ -1,5 +1,6 @@
 import base64
 import io
+import json
 import os
 import sqlite3
 from functools import wraps
@@ -10,9 +11,12 @@ import security_utils
 
 matplotlib.use("Agg")
 
+with open("config.json", "r", encoding="utf-8") as config_bestand:
+    CONFIG = json.load(config_bestand)
+
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(24)
-DB_FILE = "monitoring.db"
+DB_FILE = CONFIG["server"]["db_file"]
 
 
 def get_db_connection():
@@ -340,4 +344,9 @@ def dashboard():
 
 if __name__ == "__main__":
     setup_database()
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(
+        host=CONFIG["server"]["host"],
+        port=CONFIG["server"]["port"],
+        debug=False,
+    )
+
